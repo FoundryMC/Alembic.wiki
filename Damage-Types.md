@@ -9,6 +9,7 @@ For modpack developers, adding a custom damage type to be registered is almost a
 ## Datapack Structure
 
 Example JSON:
+`data/alembic/damage_types/true_damage.json`
 ```json
 {
   "priority": 1,
