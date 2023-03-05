@@ -1,1 +1,9 @@
-Welcome to the Alembic wiki!
+# Alembic
+Welcome to the Alembic wiki!  
+ 
+**Alembic** is a 1.19.2 mod made for compatibility's sake. It allows modders and modpack developers alike to create unified, semi-datadriven damage types and all things associated with them. Alembic allows modders to rely on one library for damage types across multiple mods, ensuring compatibility and integration for their creations, and allowing modpack developers to tweak multiple mods damage types and balance at once.  
+  
+Things to come:  
+* Default item attributes
+* Resistance, Shielding and Absorption HUD rendering
+* Damage type specific damage events.
