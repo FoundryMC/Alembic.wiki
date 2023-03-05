@@ -7,3 +7,6 @@ Things to come:
 * Default item attributes
 * Resistance, Shielding and Absorption HUD rendering
 * Damage type specific damage events.
+
+### Get Started
+The first thing you want to do in Alembic, is create and register a [damage type.](https://github.com/FoundryMC/Alembic/wiki/Damage-Types)
