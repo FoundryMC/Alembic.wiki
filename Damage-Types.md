@@ -1,7 +1,7 @@
 Alembic allows you to semi-dynamically create custom damage type wrappers and damage types, along with their associated attributes, using almost entirely datapacks.
 
 ## For Modders
-If you want to register custom damage types for your mod and have them always be present, all you need to do is call `AlembicAPI.addDefaultDamageType(String)`. The string you supply to this method should be the damage type id without the mod id prefix, for example `AlembicAPI.addDefaultDamageType("fire_damage")`, as Alembic will handle the parsing for you.
+If you want to register custom damage types for your mod and have them always be present, all you need to do is call `AlembicAPI.addDefaultDamageType(String)`. The string you supply to this method should be the damage type id without the mod id prefix, for example `AlembicAPI.addDefaultDamageType("fire_damage")`, as Alembic will handle the parsing for you. This method should be called somewhere in your mods constructor.
 
 ## For Modpack Developers
 For modpack developers, adding a custom damage type to be registered is almost as simple. Inside `alembic-common.toml` in the config folder, you will find the `types` array. Simply add your damage type id here, without the mod id prefix as mentioned above. Check the default config for examples.
