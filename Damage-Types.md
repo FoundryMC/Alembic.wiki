@@ -94,3 +94,21 @@ This tag simply extends the duration of fire on the affected entity.
 ```
 `multiplier` tells Alembic what percentage of the damage should be added to the fire duration. 0.25 meaning 25% of the damage value should be added to the fire duration.  
 `ignoredSources` dictates what damage sources to ignore this damage type from when adding fire time, in this example being inFire, in lava, or onFire will not add time to your fire duration, but taking fire damage from other sources will.  
+
+### AlembicHungerTag
+This tag gives an amount of an attribute based on the players hunger value.
+```json
+    {
+      "tag_id": "alembic:hunger_tag",
+      "attribute": "resistance",
+      "hunger_amount": 8,
+      "amount": -1,
+      "uuid": "f8c3de3d-1fea-4d7c-a8b0-29f63c4c3454",
+      "operation": "ADDITION"
+    }
+```
+`attribute` is the attribute of this damage type to give based on the hunger value.
+`hunger_amount` is how often to give this attribute. 8 = every 8 hunger points, or every 4 shanks.
+`amount` is how much to give each time this attribute is given.
+`uuid` is a Java UUID to uniquely identify this hunger modifier.
+`operation` is the Attribute Modifier Operation for this. Valid values are `ADDITION`, `MULTIPLY_TOTAL`, `MULTIPLY_BASE`.
