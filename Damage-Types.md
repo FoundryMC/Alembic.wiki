@@ -1,10 +1,18 @@
 Alembic allows you to semi-dynamically create custom damage type wrappers and damage types, along with their associated attributes, using almost entirely datapacks.
 
 ## For Modders
-If you want to register custom damage types for your mod and have them always be present, all you need to do is call `AlembicAPI.addDefaultDamageType(String)`. The string you supply to this method should be the damage type id without the mod id prefix, for example `AlembicAPI.addDefaultDamageType("fire_damage")`, as Alembic will handle the parsing for you. This method should be called somewhere in your mods constructor.
+If you want to register custom damage types for your mod and have them always be present, all you need to do is call `AlembicAPI.addDefaultDamageType(String)`. The string you supply to this method should be the damage type id without the mod id prefix, for example `AlembicAPI.addDefaultDamageType("fire_damage")`, as Alembic will handle the parsing for you. This method should be called somewhere in your mods constructor.  
+
+To add a potion for one of your damage types resistance attribute (absorption, resistance, shielding), you must call `AlembicAPI.addDefaultPotionEffect(String)`.
+
+To add an Alembic animated particle type, you must call `AlembicAPI.addDefaultParticle(String)`
 
 ## For Modpack Developers
-For modpack developers, adding a custom damage type to be registered is almost as simple. Inside `alembic-common.toml` in the config folder, you will find the `types` array. Simply add your damage type id here, without the mod id prefix as mentioned above. Check the default config for examples.
+For modpack developers, adding a custom damage type to be registered is almost as simple. Inside `alembic-common.toml` in the config folder, you will find the `types` array. Simply add your damage type id here, without the mod id prefix as mentioned above. Check the default config for examples.  
+
+To add a potion effect for one of your damage types resistance attribute, you must add your damage type id to the `potion_effects` list.  
+
+To add an Alembic animated particle type, you must add your damage type id to the `particles` list.
 
 ## Datapack Structure
 
@@ -12,35 +20,77 @@ Example JSON:
 `data/alembic/damage_types/true_damage.json`
 ```json
 {
-  "priority": 1,
-  "min": 0.0,
-  "max": 8.0,
-  "default": 0.0,
-  "shielding": true,
-  "absorption": true,
-  "resistance": true,
-  "particles": false,
-  "enchant_reduction": false,
-  "enchant_source": "mob",
-  "color": "#FFFFFF",
-  "tags": [
-    {
-      "tag_id": "alembic:particle_tag",
-      "particle_options": {
-        "type": "alembic:true_damage"
-      },
-      "player_only": true,
-      "filters": [
+    "priority": 1,
+    "min": 0.0,
+    "max": 1024.0,
+    "default": 0.0,
+    "shielding": false,
+    "absorption": true,
+    "resistance": true,
+    "particles": true,
+    "enchant_reduction": true,
+    "enchant_source": "mob",
+    "color": "#F14700",
+    "tags": [
         {
-          "player_only": false,
-          "damage_source": "freeze",
-          "particle_options": {
-            "type": "alembic:frostbite"
-          }
+            "tag_id": "alembic:particle_tag",
+            "particle_options": {
+                "type": "alembic:fire_damage"
+            },
+            "player_only": true
+        },
+        {
+            "tag_id": "alembic:particle_tag",
+            "particle_options": {
+                "type": "minecraft:flame"
+            },
+            "particle_speed": 0.05,
+            "player_only": false,
+            "filters": [
+                {
+                    "player_only": false,
+                    "damage_source": "soulFire",
+                    "particle_options": {
+                        "type": "minecraft:soul_fire_flame"
+                    },
+                    "particle_speed": 0.05
+                },
+                {
+                    "entity_type": "minecraft:player",
+                    "player_only": true,
+                    "item": "minecraft:powder_snow_bucket",
+                    "particle_options": {
+                        "type": "alembic:frostbite"
+                    },
+                    "particle_speed": 0.35
+                }
+            ]
+        },
+        {
+            "tag_id": "alembic:extend_fire_tag",
+            "multiplier": 0.25,
+            "ignored_sources": [
+                "inFire",
+                "onFire",
+                "lava",
+                "soulFire"
+            ]
         }
-      ]
+    ],
+    "potion": {
+        "attribute": "resistance",
+        "value": 0.1,
+        "operation": "MULTIPLY_BASE",
+        "vanilla_override": true,
+        "immunities": [
+            "onFire",
+            "inFire",
+            "lava",
+            "soulFire",
+            "hotFloor"
+        ],
+        "max_level": 2
     }
-  ]
 }
 ```
 To break this down:  
@@ -138,3 +188,28 @@ This tag gives an amount of an attribute based on the players hunger value.
 `amount` is how much to give each time this attribute is given.
 `uuid` is a Java UUID to uniquely identify this hunger modifier.
 `operation` is the Attribute Modifier Operation for this. Valid values are `ADDITION`, `MULTIPLY_TOTAL`, `MULTIPLY_BASE`.
+
+## Potion
+Adding the `potion` object to your damage type lets Alembic know to update and display potions for your damage type's resistance effect.
+```json
+"potion": {
+        "attribute": "resistance",
+        "value": 0.1,
+        "operation": "MULTIPLY_BASE",
+        "vanilla_override": true,
+        "immunities": [
+            "onFire",
+            "inFire",
+            "lava",
+            "soulFire",
+            "hotFloor"
+        ],
+        "max_level": 2
+    }
+```
+This feature is heavily WIP, so expect features inside the JSON to not function as they should. 
+Alembic currently registers a 10% and a 20% resistance potion for each damage type added to the potions list.  
+
+
+## Default Features
+Alembic offers some bonus features and wrapping for 2 damage type ids: `physical_damage` and `fire_damage`. It will handle certain fire related things and attack damage related things differently if these are present.
