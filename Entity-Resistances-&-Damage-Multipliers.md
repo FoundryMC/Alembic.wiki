@@ -2,7 +2,6 @@ This feature allows you to give entities resistances to certain damage types, an
 `data/alembic/mobs/zoglin.json`
 ```json
 {
-  "id": "alembic:zoglin",
   "priority": 1,
   "type": "minecraft:zoglin",
   "resistances": {
@@ -24,7 +23,6 @@ This feature allows you to give entities resistances to certain damage types, an
   ]
 }
 ```
-`id` is the id of this entity modifier.  
 `priority` works the same as in damage type JSONs.  
 `type` dictates which entity type to apply this to.  
 `resistances` is an object containing each damage type they have resistances for, along with its corresponding resistance multiplier. `1.25` means they have 1.25x resistance to this damage type, so they take 25% less damage. This works the same in reverse, so `0.80` means they have 0.80x resistance, taking 20% more damage.  
