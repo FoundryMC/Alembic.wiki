@@ -19,5 +19,5 @@ Alembic allows you to give items default attributes that exist on all instances 
 - `attribute`, the attribute ID to apply.
 - `value`, the amount of the attribute to give the item.
 - `operation`, the Attribute Modifier operation to apply.
-- `uuid` a Java UUID for the unique instance of this attribute modifier.
+- `uuid` a Java UUID for the unique instance of this attribute modifier.  
 `equipment_slot` is the slot in which to apply these attributes to the player when equipped in. Valid: `MAINHAND, OFFHAND, HEAD, CHEST, LEGS, FEET`
