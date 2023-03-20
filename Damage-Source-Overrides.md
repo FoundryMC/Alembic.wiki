@@ -2,19 +2,39 @@ Damage Source Overrides allow you to take a pre-existing damage source and augme
 Example JSON: `data/alembic/overrides/base_override.json`
 ```json
 {
-  "id": "alembic",
   "priority": 1,
-  "sourceOverrides": {
-    "alchemical_damage": [{"ALCHEMICAL": 1.0}],
-    "true_damage": [{"OUT_OF_WORLD": 0.75}],
-    "fire_damage": [{"FIRE": 3.0}, {"FREEZE": 0.50}, {"soulFire":  0.5}],
-    "arcane_damage": [{"DROWN": 1.0},{"MAGIC": 1.0},{"soulFire":  0.5}, {"FREEZE":  0.50}],
-    "physical_damage": [{"ATTACK": 1.0}]
+  "source_overrides": {
+    "ALCHEMICAL": {"alchemical_damage": 1.0},
+    "WITHER": {"alchemical_damage": 0.50, "true_damage": 0.50},
+    "sting": {"alchemical_damage": 0.20, "physical_damage": 0.80},
+    "allergy": {"alchemical_damage": 1.0},
+    "OUT_OF_WORLD": {"true_damage": 1.0},
+    "lightningBolt": {"true_damage": 1.0},
+    "FREEZE": {"true_damage": 1.0},
+    "witherSkull":{"true_damage": 0.10, "arcane_damage": 0.60, "physical_damage": 0.30},
+    "FIRE": {"fire_damage": 1.0},
+    "soulFire": {"fire_damage":  0.50, "arcane_damage":  0.5},
+    "explosion.player": {"fire_damage": 0.50, "physical_damage": 0.50},
+    "explosion": {"fire_damage": 0.50, "physical_damage": 0.50},
+    "fireworks": {"fire_damage": 0.50, "physical_damage": 0.50},
+    "fireball": {"fire_damage": 0.70, "physical_damage": 0.30},
+    "DROWN": {"arcane_damage": 1.0},
+    "MAGIC": {"arcane_damage": 1.0},
+    "trident": {"arcane_damage": 0.25, "physical_damage": 0.75},
+    "sonic_boom": {"arcane_damage": 0.50, "physical_damage": 0.50},
+    "thorns": {"arcane_damage": 0.50, "physical_damage": 0.50},
+    "evokerFangs": {"arcane_damage": 0.20, "physical_damage": 0.80},
+    "guardianBeam": {"arcane_damage": 1.0},
+    "ATTACK": {"physical_damage": 1.0},
+    "mob": {"physical_damage": 1.0},
+    "player": {"physical_damage": 1.0},
+    "arrow": {"physical_damage": 1.0},
+    "thrown": {"physical_damage": 1.0}
   }
 }
 ```
-`id` and `priority` work the same as all other Alembic JSONs.  
-`sourceOverrides` contains damage types mapped to an array which contains objects of damage sources and their multiplier for that damage type. In this example JSON, the `soulFire` damage source, when taken by an entity, deals 50% of its damage as `fire_damage` and 50% of its damage as `arcane_damage`. Alembic has a list of wrapped damage source constants which will be appended to the bottom of this page. If the value is above `1.0`, Alembic will increase the damage by the multiplier instead, see `FIRE` in the example above.  
+`priority` works the same as all other Alembic JSONs.  
+`sourceOverrides` contains damage sources mapped to an array which contains objects of damage types and their multiplier for that damage type. In this example JSON, the `soulFire` damage source, when taken by an entity, deals 50% of its damage as `fire_damage` and 50% of its damage as `arcane_damage`. Alembic has a list of wrapped damage source constants which will be appended to the bottom of this page. If the value is above `1.0`, Alembic will increase the damage by the multiplier instead, see `FIRE` in the example above.  
 If you want to wrap a modded damage source, simply use the `messageId` of the damage source. This is the String used when creating a new DamageSource.
 
 ### Alembic Damage Source Wrappers
