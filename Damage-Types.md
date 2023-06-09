@@ -151,15 +151,15 @@ This tag allows you to give the player an associated attribute whenever they rea
     {
       "tag_id": "alembic:per_level_tag",
       "bonus_per_level": 1,
-      "max": 15,
-      "level_difference": 2,
-      "attribute_type": "absorption"
+      "max": 10,
+      "level_difference": 5,
+      "modifier_type": "resistance"
     }
 ```
 `bonus_per_level` is how much of the attribute to give per level of this tag  
 `max` is the maximum amount of the attribute this tag can give  
 `level_difference` tells Alembic how often to give this bonus, 5 meaning every 5 levels in this example.
-`attribute_type` refers to which corresponding attribute to allocate. This can be `resistance`, `shielding` or `absorption`.
+`modifier_type` refers to which corresponding attribute to allocate. This can be `resistance`, `shielding` or `absorption`.
 
 ### Extend Fire Tag
 This tag simply extends the duration of fire on the affected entity.  
