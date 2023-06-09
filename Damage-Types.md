@@ -183,10 +183,10 @@ This tag gives an amount of an attribute based on the players hunger value.
 
 ## Conditions  
 Conditions are a way to apply filters to tags. By default, the following conditions are present:  
-- `alembic:and` - All predicates in the array must be met for the tag to run.  
+- `alembic:all` - All predicates in the array must be met for the tag to run.  
 - `alembic:damage_source` - You may filter by the `direct` or `indirect` entity, and/or by the `damage_source` id, when this condition is ran. The direct entity is the target, and the indirect entity is the attacker.  
 - `alembic:not` - If the context for the condition is NOT what is specified in the condition predicate, the tag will run.  
-- `alembic:or` - if any of the predicates in the list are met, the tag will run  
+- `alembic:any` - if any of the predicates in the list are met, the tag will run  
 
 
 ## Default Features
