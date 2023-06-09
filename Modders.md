@@ -11,7 +11,7 @@ This event gives you two stages, `Pre` and `Post`. This allows you to modify wha
 This event gives you two versions, `Increase` and `Decrease`. These events fire when a player's FoodData changes in said direction.
 
 ## Tags
-You can register custom tags by extending `AbstractTag` and then calling `AlembicTagType.register(String id, Codec<T> codec)`. For an example, look at the `AlembicTagType` class.
+You can register custom tags by extending `AbstractTag` and then calling `registerTagType` in `AlembicAPI`. For an example, look at the `AlembicTagType` class.
 
 ### Tag Conditions
-Tag Conditions are created and registered in almost the same way as Tags, but instead by implementing `TagCondition` and calling the register method in `TagConditionType`. Predicates do not need registered, but you can still find examples on creation and implementation in the `conditions` package.
+Tag Conditions are created and registered in almost the same way as Tags, but instead by implementing `TagCondition` and calling the `registerTagConditionType` method in `AlembicAPI`. Predicates do not need registered, but you can still find examples on creation and implementation in the `conditions` package.
