@@ -181,6 +181,15 @@ This tag gives an amount of an attribute based on the players hunger value.
 `uuid` is a Java UUID to uniquely identify this hunger modifier.  
 `operation` is the Attribute Modifier Operation for this. Valid values are `ADDITION`, `MULTIPLY_TOTAL`, `MULTIPLY_BASE`.  
 
+### Override Resistance Tag
+This tag allows you to swap which attribute will be used when calculating damage for a damage type. This is useful for creating new physical damage types that you want to use armor etc.
+```json
+    {
+      "tag_id": "alembic:override_resistance_tag",
+      "attribute": "minecraft:generic.armor"
+    }
+```
+
 ## Conditions  
 Conditions are a way to apply filters to tags. By default, the following conditions are present:  
 - `alembic:all` - All predicates in the array must be met for the tag to run.  
