@@ -1,10 +1,10 @@
 Alembic allows you to semi-dynamically create custom damage type wrappers and damage types, along with their associated attributes, using almost entirely datapacks.
 
 ## For Mod Developers
-Inside your mod's `resources` folder, create a folder called `defaultresources`. Inside that, a folder called `alembic_pack`, with a folder called `alembic` inside. Inside that, create a folder called `attribute_sets`. In here you will place your damage type attribute set JSONs. The remaining JSONs go into the data folder as per normal datapack JSONs. See the examples below for full path examples.
+Inside your mod's `resources` folder, create a folder called `defaultresources`. Inside that, a folder called `alembic_pack`, with a folder with the name of your mod id inside. Inside that, create a folder called `attribute_sets`. In here you will place your damage type attribute set JSONs. The remaining JSONs go into the data folder as per normal datapack JSONs. See the examples below for full path examples.
 
 ## For Modpack Developers
-Inside the root directory of your modpack, you will find a folder called `globalresources` after you've ran the game at least once. In this folder, you'll create a folder - which can be named anything. In here, you will need `alembic_pack`, then inside that, `alembic`, then inside that again, `attribute_sets`. Here is where you will create your damage type attribute set JSONs. The remaining JSONs go into a datapack. See the examples below for full path examples.
+Inside the root directory of your modpack, you will find a folder called `globalresources` after you've ran the game at least once. In this folder, you'll create a folder - which can be named anything. In here, you will need `alembic_pack`, then inside that, your pack id, then inside that again, `attribute_sets`. Here is where you will create your damage type attribute set JSONs. The remaining JSONs go into a datapack. See the examples below for full path examples.
 
 ### Particle Registry
 For every particle you want to register via Alembic for a Particle tag, you must put the name (without the identifier) inside `particles.json` inside the `alembic` folder, the same place that the `attribute_sets` folder is.
@@ -110,7 +110,7 @@ To break this down:
 `enchant_reduction` tells Alembic whether or not to reduce this damage type with enchantments, only Protection currently.
 `enchant_source` must be mob, more may come in the future.
 
-Tags are quite complicated. They are basically functions you can assign to damage types which are ran at various times. Here is a breakdown of all tags in base Alembic:
+Tags are quite complicated. They are basically functions you can assign to damage types which are ran at various times. Here is a breakdown of all tags in base Alembic:  
 ### No Particle Tag
 This is the most basic tag there is, it does nothing. Nothing at all.
 
@@ -122,27 +122,12 @@ This tag allows you to spawn a burst of particles when an entity takes damage.
       "particle_options": {
         "type": "alembic:true_damage"
       },
-      "player_only": true,
-      "filters": [
-        {
-          "player_only": false,
-          "damage_source": "freeze",
-          "particle_options": {
-            "type": "alembic:frostbite"
-          }
-        }
+      "player_only": true
       ]
     }
 ```  
 `particle_options` tells Alembic which particle to create and its attributes when created. Most particles just require a type, which is the same as you would use for the `/particle` command. Some particle types, like dust, also require `"color": [r,g,b]` for example. Other modded particle types will have their own particle options. View their source or ask their dev for more info on them.  
 `player_only` dictates whether or not this particle should only appear if the damage type is dealt by a player.  
-`filters` allows you to filter the particle tag and specify different particles for specific cases. For example, in the JSON above, if the damage source that dealt this damage type is "freeze", instead of spawning the `alembic:true_damage` particle, spawn the `alembic:frostbite`particle instead. Valid properties for a filter object are:  
-- `damage_source` (takes a damage source ID string or an Alembic wrapped source id string)
-- `entity_type` (takes an entity resource location, e.g `minecraft:cow`)
-- `item` (takes an item id, requires `entity_type` to be `minecraft:player` for now)
-- `particle_speed` (alters speed at which particles created by the filter move)
-- `player_only` (same as base tag, overrides for this filter instance)
-
 `particle_speed` alters the speed at which particles created by the filter move.
 
 ### Per Level Tag
