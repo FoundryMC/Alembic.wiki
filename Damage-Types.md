@@ -11,7 +11,7 @@ For every particle you want to register via Alembic for a Particle tag, you must
 
 ## Datapack Structure
 
-Example JSONs:
+Example JSONs:  
 `/defaultresources/alembic_pack/alembic/attribute_sets/arcane_damage.json` OR `root/globalresources/My Alembic Pack/alembic_pack/alembic/attribute_sets/arcane_damage.json`
 ```json
 {
@@ -38,10 +38,10 @@ Example JSONs:
   }
 }
 ```
-`min`, `max`, and `default` are self explanatory.
-`resistance_potion` is an optional field, if it exists, Alembic will register a potion effect & potion item for this damage type, based on the stats inside the object.
-`max_amplifier` dictates the maximum level a resistance potion can be crafted to, e.g; `Arcane Shielding II` is a `max_amplifier` of 2.
-`recipe` takes in 2 item objects. These can be just a string, or a full object like in the example above. 
+`min`, `max`, and `default` are self explanatory.  
+`resistance_potion` is an optional field, if it exists, Alembic will register a potion effect & potion item for this damage type, based on the stats inside the object.  
+`max_amplifier` dictates the maximum level a resistance potion can be crafted to, e.g; `Arcane Shielding II` is a `max_amplifier` of 2.  
+`recipe` takes in 2 item objects. These can be just a string, or a full object like in the example above.   
 
 `data/alembic/damage_types/true_damage.json`
 ```json
@@ -179,7 +179,7 @@ This tag simply extends the duration of fire on the affected entity.
 `ignored_sources` dictates what damage sources to ignore this damage type from when adding fire time, in this example being inFire, in lava, or onFire will not add time to your fire duration, but taking fire damage from other sources will.  
 
 ### Hunger Tag
-This tag gives an amount of an attribute based on the players hunger value.
+This tag gives an amount of an attribute based on the players hunger value.  
 ```json
     {
       "tag_id": "alembic:hunger_tag",
@@ -190,18 +190,18 @@ This tag gives an amount of an attribute based on the players hunger value.
       "operation": "ADDITION"
     }
 ```
-`attribute` is the attribute of this damage type to give based on the hunger value.
-`hunger_amount` is how often to give this attribute. 8 = every 8 hunger points, or every 4 shanks.
-`amount` is how much to give each time this attribute is given.
-`uuid` is a Java UUID to uniquely identify this hunger modifier.
-`operation` is the Attribute Modifier Operation for this. Valid values are `ADDITION`, `MULTIPLY_TOTAL`, `MULTIPLY_BASE`.
+`attribute` is the attribute of this damage type to give based on the hunger value.  
+`hunger_amount` is how often to give this attribute. 8 = every 8 hunger points, or every 4 shanks.  
+`amount` is how much to give each time this attribute is given.  
+`uuid` is a Java UUID to uniquely identify this hunger modifier.  
+`operation` is the Attribute Modifier Operation for this. Valid values are `ADDITION`, `MULTIPLY_TOTAL`, `MULTIPLY_BASE`.  
 
-## Conditions
-Conditions are a way to apply filters to tags. By default, the following conditions are present:
-- `alembic:and` - All predicates in the array must be met for the tag to run.
-- `alembic:damage_source` - You may filter by the `target` or `attacker` entity, and/or by the damage source id, when this condition is ran.
-- `alembic:not` - If the context for the condition is NOT what is specified in the condition predicate, the tag will run.
-- `alembic:or` - if any of the predicates in the list are met, the tag will run
+## Conditions  
+Conditions are a way to apply filters to tags. By default, the following conditions are present:  
+- `alembic:and` - All predicates in the array must be met for the tag to run.  
+- `alembic:damage_source` - You may filter by the `target` or `attacker` entity, and/or by the damage source id, when this condition is ran.  
+- `alembic:not` - If the context for the condition is NOT what is specified in the condition predicate, the tag will run.  
+- `alembic:or` - if any of the predicates in the list are met, the tag will run  
 
 
 ## Default Features
