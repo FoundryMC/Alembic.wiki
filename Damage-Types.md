@@ -1,103 +1,110 @@
 Alembic allows you to semi-dynamically create custom damage type wrappers and damage types, along with their associated attributes, using almost entirely datapacks.
 
-## For Modders
-If you want to register custom damage types for your mod and have them always be present, all you need to do is call `AlembicAPI.addDefaultDamageType(String)`. The string you supply to this method should be the damage type id without the mod id prefix, for example `AlembicAPI.addDefaultDamageType("fire_damage")`, as Alembic will handle the parsing for you. This method should be called somewhere in your mods constructor.  
-
-To add a potion for one of your damage types resistance attribute (absorption, resistance, shielding), you must call `AlembicAPI.addDefaultPotionEffect(String)`.
-
-To add an Alembic animated particle type, you must call `AlembicAPI.addDefaultParticle(String)`
+## For Mod Developers
+Inside your mod's `resources` folder, create a folder called `defaultresources`. Inside that, a folder called `alembic_pack`, with a folder called `alembic` inside. Inside that, create a folder called `attribute_sets`. In here you will place your damage type attribute set JSONs. The remaining JSONs go into the data folder as per normal datapack JSONs. See the examples below for full path examples.
 
 ## For Modpack Developers
-For modpack developers, adding a custom damage type to be registered is almost as simple. Inside `alembic-common.toml` in the config folder, you will find the `types` array. Simply add your damage type id here, without the mod id prefix as mentioned above. Check the default config for examples.  
+Inside the root directory of your modpack, you will find a folder called `globalresources` after you've ran the game at least once. In this folder, you'll create a folder - which can be named anything. In here, you will need `alembic_pack`, then inside that, `alembic`, then inside that again, `attribute_sets`. Here is where you will create your damage type attribute set JSONs. The remaining JSONs go into a datapack. See the examples below for full path examples.
 
-To add a potion effect for one of your damage types resistance attribute, you must add your damage type id to the `potion_effects` list.  
-
-To add an Alembic animated particle type, you must add your damage type id to the `particles` list.
+### Particle Registry
+For every particle you want to register via Alembic for a Particle tag, you must put the name (without the identifier) inside `particles.json` inside the `alembic` folder, the same place that the `attribute_sets` folder is.
 
 ## Datapack Structure
 
-Example JSON:
+Example JSONs:
+`/defaultresources/alembic_pack/alembic/attribute_sets/arcane_damage.json` OR `root/globalresources/My Alembic Pack/alembic_pack/alembic/attribute_sets/arcane_damage.json`
+```json
+{
+  "base_attribute_min": 0,
+  "base_attribute_max": 1024.0,
+  "base_attribute_default": 0,
+  "resistance_potion": {
+    "value": 0.1,
+    "operation": "MULTIPLY_BASE",
+    "base_duration": 600,
+    "amplification_per_level": 1,
+    "max_amplifier": 2,
+    "color": "#9760FB",
+    "recipe": {
+      "reagent": "minecraft:lapis_lazuli",
+      "base": {
+        "id": "minecraft:potion",
+        "Count": 1,
+        "tag": {
+          "Potion": "awkward"
+        }
+      }
+    }
+  }
+}
+```
+`min`, `max`, and `default` are self explanatory.
+`resistance_potion` is an optional field, if it exists, Alembic will register a potion effect & potion item for this damage type, based on the stats inside the object.
+`max_amplifier` dictates the maximum level a resistance potion can be crafted to, e.g; `Arcane Shielding II` is a `max_amplifier` of 2.
+`recipe` takes in 2 item objects. These can be just a string, or a full object like in the example above. 
+
 `data/alembic/damage_types/true_damage.json`
 ```json
 {
-    "priority": 1,
-    "min": 0.0,
-    "max": 1024.0,
-    "default": 0.0,
-    "shielding": false,
-    "absorption": true,
-    "resistance": true,
-    "particles": true,
-    "enchant_reduction": true,
-    "enchant_source": "mob",
-    "color": "#F14700",
-    "tags": [
+  "priority": 1,
+  "attributes": "alembic:true_damage",
+  "particles": false,
+  "enchant_reduction": false,
+  "enchant_source": "mob",
+  "color": "#FFFFFF",
+  "tags": [
+    {
+      "tag_id": "alembic:particle_tag",
+      "particle_options": {
+        "type": "alembic:true_damage"
+      },
+      "player_only": true
+    },
+    {
+      "tag_id": "alembic:particle_tag",
+      "player_only": false,
+      "particle_options": {
+        "type": "alembic:frostbite"
+      },
+      "conditions": [
         {
-            "tag_id": "alembic:particle_tag",
-            "particle_options": {
-                "type": "alembic:fire_damage"
-            },
-            "player_only": true
-        },
-        {
-            "tag_id": "alembic:particle_tag",
-            "particle_options": {
-                "type": "minecraft:flame"
-            },
-            "particle_speed": 0.05,
-            "player_only": false,
-            "filters": [
-                {
-                    "player_only": false,
-                    "damage_source": "soulFire",
-                    "particle_options": {
-                        "type": "minecraft:soul_fire_flame"
-                    },
-                    "particle_speed": 0.05
-                },
-                {
-                    "entity_type": "minecraft:player",
-                    "player_only": true,
-                    "item": "minecraft:powder_snow_bucket",
-                    "particle_options": {
-                        "type": "alembic:frostbite"
-                    },
-                    "particle_speed": 0.35
-                }
-            ]
-        },
-        {
-            "tag_id": "alembic:extend_fire_tag",
-            "multiplier": 0.25,
-            "ignored_sources": [
-                "inFire",
-                "onFire",
-                "lava",
-                "soulFire"
-            ]
+          "condition_type": "alembic:damage_source",
+          "damage_source": "FREEZE"
         }
-    ],
-    "potion": {
-        "attribute": "resistance",
-        "value": 0.1,
-        "operation": "MULTIPLY_BASE",
-        "vanilla_override": true,
-        "immunities": [
-            "onFire",
-            "inFire",
-            "lava",
-            "soulFire",
-            "hotFloor"
-        ],
-        "max_level": 2
+      ]
+    },
+    {
+      "tag_id": "alembic:particle_tag",
+      "player_only": false,
+      "particle_speed": 0.2,
+      "particle_options": {
+        "type": "alembic:wither_decay"
+      },
+      "conditions": [
+        {
+          "condition_type": "alembic:or",
+          "conditions": [
+            {
+              "condition_type": "alembic:damage_source",
+              "direct_entity": "minecraft:wither_skeleton"
+            },
+            {
+              "condition_type": "alembic:damage_source",
+              "damage_source": "witherSkull"
+            },
+            {
+              "condition_type": "alembic:damage_source",
+              "damage_source": "WITHER"
+            }
+          ]
+        }
+      ]
     }
+  ]
 }
 ```
 To break this down:  
 `priority` dictates loading priority of the JSON. A higher priority JSON will override all JSONs of a lower priority.  
-`id` must match the id you put in your config/called in the method.  
-`min`, `max`, and `default` set the values of the corresponding properties of the damage type attribute for all entities.  
-`shielding`, `absorption`, and `resistance` tell Alembic whether or not to register corresponding shielding (armor-adjacent), absorption (like vanilla) or resistance (like vanilla resistance) attributes for the damage type.  
 `particles` lets Alembic know to register a particle effect for this damage type. This requires a particle JSON (same as vanilla) and a texture in `alembic/textures/particle`  
 `color` dictates the color used when damage types are displayed anywhere, for example in chat if they are printed by a tag.  
 `enchant_reduction` tells Alembic whether or not to reduce this damage type with enchantments, only Protection currently.
@@ -189,26 +196,12 @@ This tag gives an amount of an attribute based on the players hunger value.
 `uuid` is a Java UUID to uniquely identify this hunger modifier.
 `operation` is the Attribute Modifier Operation for this. Valid values are `ADDITION`, `MULTIPLY_TOTAL`, `MULTIPLY_BASE`.
 
-## Potion
-Adding the `potion` object to your damage type lets Alembic know to update and display potions for your damage type's resistance effect.
-```json
-"potion": {
-        "attribute": "resistance",
-        "value": 0.1,
-        "operation": "MULTIPLY_BASE",
-        "vanilla_override": true,
-        "immunities": [
-            "onFire",
-            "inFire",
-            "lava",
-            "soulFire",
-            "hotFloor"
-        ],
-        "max_level": 2
-    }
-```
-This feature is heavily WIP, so expect features inside the JSON to not function as they should. 
-Alembic currently registers a 10% and a 20% resistance potion for each damage type added to the potions list.  
+## Conditions
+Conditions are a way to apply filters to tags. By default, the following conditions are present:
+- `alembic:and` - All predicates in the array must be met for the tag to run.
+- `alembic:damage_source` - You may filter by the `target` or `attacker` entity, and/or by the damage source id, when this condition is ran.
+- `alembic:not` - If the context for the condition is NOT what is specified in the condition predicate, the tag will run.
+- `alembic:or` - if any of the predicates in the list are met, the tag will run
 
 
 ## Default Features
