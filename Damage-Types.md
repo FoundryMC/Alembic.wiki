@@ -123,7 +123,6 @@ This tag allows you to spawn a burst of particles when an entity takes damage.
         "type": "alembic:true_damage"
       },
       "player_only": true
-      ]
     }
 ```  
 `particle_options` tells Alembic which particle to create and its attributes when created. Most particles just require a type, which is the same as you would use for the `/particle` command. Some particle types, like dust, also require `"color": [r,g,b]` for example. Other modded particle types will have their own particle options. View their source or ask their dev for more info on them.  
