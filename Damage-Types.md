@@ -110,6 +110,7 @@ To break this down:
 `enchant_reduction` tells Alembic whether or not to reduce this damage type with enchantments, only Protection currently.
 `enchant_source` must be mob, more may come in the future.
 
+## Tags
 Tags are quite complicated. They are basically functions you can assign to damage types which are ran at various times. Here is a breakdown of all tags in base Alembic:  
 ### No Particle Tag
 This is the most basic tag there is, it does nothing. Nothing at all.
