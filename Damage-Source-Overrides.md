@@ -34,11 +34,11 @@ Example JSON: `data/alembic/overrides/base_override.json`
 }
 ```
 `priority` works the same as all other Alembic JSONs.  
-`sourceOverrides` contains damage sources mapped to an array which contains objects of damage types and their multiplier for that damage type. In this example JSON, the `soulFire` damage source, when taken by an entity, deals 50% of its damage as `fire_damage` and 50% of its damage as `arcane_damage`. Alembic has a list of wrapped damage source constants which will be appended to the bottom of this page. If the value is above `1.0`, Alembic will increase the damage by the multiplier instead, see `FIRE` in the example above.  
+`source_overrides` contains damage sources mapped to an array which contains objects of damage types and their multiplier for that damage type. In this example JSON, the `soulFire` damage source, when taken by an entity, deals 50% of its damage as `fire_damage` and 50% of its damage as `arcane_damage`. Alembic has a list of wrapped damage source constants which will be appended to the bottom of this page. If the value is above `1.0`, Alembic will increase the damage by the multiplier instead, see `FIRE` in the example above.  
 If you want to wrap a modded damage source, simply use the `messageId` of the damage source. This is the String used when creating a new DamageSource.
 
 ### Alembic Damage Source Wrappers
-This list is a list of wrapped damage sources we think should be grouped together. The wrapper, in all caps, can be used in `sourceOverride`s to handle all of the damage sources listed beside it together.
+This list is a list of wrapped damage sources we think should be grouped together. The wrapper, in all caps, can be used in `source_overrides`s to handle all of the damage sources listed beside it together.
 * DROWN - "drown"
 * FALL - "fall"
 * PRICKED - "cactus", "sweetBerryBush"
