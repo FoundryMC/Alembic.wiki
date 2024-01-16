@@ -23,9 +23,27 @@ Alembic allows you to give items default attributes that exist on all instances 
   - `operation`, the Attribute Modifier operation to apply.
   - `uuid` a Java UUID for the unique instance of this attribute modifier.
 ### - **`replace`**
+```json
+{
+  "type": "replace",
+  "target": "minecraft:generic.attack_damage",
+  "value": 6,
+  "operation": "ADDITION",
+  "uuid": "CB3F55D3-645C-4F38-A497-9C13A33DB5CF"
+}
+```
+
   - `target`: the attribute ID to replace
-  - `replacements`: a map of damage types to a decimal number. The base attributes are used from the damage types and the base value is split by the amount given.
+  - `value`: the value to replace it with
+  - `operation`: the operation to change to
+  - `uuid`: the UUID of the modifier to replace
 ### - **`remove`**
+```json
+{
+  "type": "remove",
+  "target": "minecraft:generic.attack_damage"
+}
+```
   - `target`: the attribute ID to remove
 
-`equipment_slot` is the slot in which to apply these attributes to the player when equipped in. Valid: `MAINHAND, OFFHAND, HEAD, CHEST, LEGS, FEET`
+`equipment_slot` is the slot in which to apply these attributes to the player when equipped in. Valid values: `MAINHAND, OFFHAND, HEAD, CHEST, LEGS, FEET`
