@@ -9,6 +9,60 @@ Inside the root directory of your modpack, you will find a folder called `global
 ### Particle Registry
 For every simple particle you want to register via Alembic for a Particle tag, you must put the id inside `particles.json` inside the `alembic` folder, the same place that the `attribute_sets` folder is.
 
+## Attribute Sets
+Attribute sets are a collection of attributes that are related to your damage type. The json file name has to be the same as your damage type for it to correctly find it.
+### Example
+```json
+{
+  "damage_attribute": {
+    "base": 0,
+    "min": 0,
+    "max": 1024
+  },
+  "resistance_attribute": {
+    "base": 0,
+    "min": -1024,
+    "max": 1024
+  },
+  "resistance_potion": {
+    "value": 0.1,
+    "operation": "MULTIPLY_BASE",
+    "base_duration": 600,
+    "amplification_per_level": 1,
+    "max_amplifier": 2,
+    "max_level": 2,
+    "color": "#51b200",
+    "recipe": {
+      "reagent": "minecraft:slime_ball",
+      "base": {
+        "type": "forge:nbt",
+        "item": "minecraft:potion",
+        "count": 1,
+        "nbt": {
+          "Potion": "minecraft:awkward"
+        }
+      }
+    }
+  }
+}
+```
+
+`damage_attribute` is the attribute associated with dealing damage.  
+`resistance_attribute` is the attribute used to reduce damage taken for this damage type.  
+`resistance_potion` is a potion that can be brewed to give a resistance effect, like how vanilla's damage resistance effect.
+- `value` is the amount to reduce damage by. So with the `MULTIPLY_BASE` operation, 0.1 * 100% = 10% reduction.
+- `operation` is the type of operation to perform when applying the potion effect. The options are `MULTIPLY_BASE`, `MULTIPLY_TOTAL`, and `ADDITION`.
+- `base_duration` is the initial duration for the first level of the potion. If `max_level` is greater than 1, then there will be n-1 potions created with a duration of `base_duration` * level.
+- `amplification_per_level` is the amount to increase the amplifier by for every level of the potion, up to the max amplifier.
+- `max_amplifier` is the maximum value that the amplifier can be.
+- `max_level` is the number of potions to create with increasing duration and/or amplifier.
+- `color` is the color of the potion in the bottle.
+- `recipe` is a recipe for the potion
+  - `reagent` is the item to put in the top slot of the brewing stand to start brewing the resistance potion. This field is an ingredient type, so it can be any valid ingredient or item.
+  - `base` is the item to put in the bottom 3 slots. This is also an ingredient, so any custom ingredients can be used. As shown above, it's a little convoluted to create an ingredient for an awkward potion, though ingredients make many different recipes possible.
+
+
+
 ## Datapack Structure
 
 Example JSONs:  
@@ -66,9 +120,9 @@ This tag allows you to spawn a burst of particles when an entity takes damage.
   }
 }
 ```  
-`particle_options` tells Alembic which particle to create and its attributes when created. Most particles just require a type, which is the same as you would use for the `/particle` command. Some particle types, like dust, also require `"color": [r,g,b]` for example. Other modded particle types will have their own particle options. View their source or ask their dev for more info on them. 
-`particle_speed` alters the speed at which particles created by the filter move.
-`scale_with_damage` will produce more particles with more damage if `true`.
+`particle_options` tells Alembic which particle to create and its attributes when created. Most particles just require a type, which is the same as you would use for the `/particle` command. Some particle types, like dust, also require `"color": [r,g,b]` for example. Other modded particle types will have their own particle options. View their source or ask their dev for more info on them.  
+`particle_speed` alters the speed at which particles created by the filter move.  
+`scale_with_damage` will produce more particles with more damage if `true`.  
 `scalar` is used to multiply the number of particles to spawn. Stacks with `scale_with_damage`.
 
 ### Per Level Tag
