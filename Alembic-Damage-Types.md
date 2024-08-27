@@ -125,6 +125,20 @@ This tag allows you to spawn a burst of particles when an entity takes damage.
 `scale_with_damage` will produce more particles with more damage if `true`.  
 `scalar` is used to multiply the number of particles to spawn. Stacks with `scale_with_damage`.
 
+### Sound Event Tag
+This tag will play a sound when the target entity is damaged.
+```json
+{
+  "tag_type": "alembic:sound_event_tag",
+  "sound_event": "entity.allay.item_given",
+  "volume": 1.0,
+  "pitch": 1.5
+}
+```  
+`sound_event` is the sound event that should be played. This can be found either on the [Minecraft Wiki](https://minecraft.wiki/w/Sounds.json#Sound_events) or in-game via the `/playsound` command.  
+`volume` is the volume to play the sound at. This is an *optional* field and defaults to 1.0.  
+`pitch` is the pitch to play the sound with. This is an *optional* field and defaults to 1.0.  
+
 ### Per Level Tag
 This tag allows you to give the player an associated attribute whenever they reach a certain level milestone, up to a cap.  
 ```json
