@@ -46,4 +46,4 @@ Alembic allows you to give items default attributes that exist on all instances 
 ```
   - `target`: the attribute ID to remove
 
-`equipment_slot` is the slot in which to apply these attributes to the player when equipped in. Valid values: `MAINHAND, OFFHAND, HEAD, CHEST, LEGS, FEET`
+`equipment_slot` is the slot in which to apply these attributes to the player when equipped in. Valid values: `MAINHAND, OFFHAND, HEAD, CHEST, LEGS, FEET`. Curios slot identifiers can also be used as of 1.1.0.
